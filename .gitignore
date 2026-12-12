@@ -1,0 +1,57 @@
+# ===================== Bundler / Ruby =====================
+
+# Bundler 本地配置与缓存目录（.bundle/config 里存的是本机的镜像源配置，属于个人环境，不入库）
+.bundle
+# 本地安装的依赖目录
+vendor
+# 依赖锁文件：主题源码仓库按官方惯例不提交，避免不同机器/系统生成的版本互相冲突
+Gemfile.lock
+
+# 本地打包生成的 gem 文件
+*.gem
+
+# ===================== Jekyll 构建产物 =====================
+
+# Jekyll 构建缓存
+.jekyll-cache
+# Jekyll 增量构建元数据
+.jekyll-metadata
+# 构建输出目录（每次 jekyll build / serve 自动生成）
+_site
+
+# ===================== Node / 前端 =====================
+
+# npm 依赖目录
+node_modules
+# npm 锁文件（前端资源本地构建用，不入库）
+package-lock.json
+
+# rollup 构建产出的压缩 JS（assets/js/dist/ 下所有 .min.js 由 `npm run build` 生成，不入库）
+assets/js/dist
+
+# purgecss 相关的第三方样式缓存目录
+_sass/vendors
+
+# ===================== IDE / 编辑器 =====================
+
+# JetBrains 系列 IDE
+.idea
+# VS Code：忽略个人配置，但保留团队共享的工作区配置
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+
+# ===================== 系统 / 临时文件 =====================
+
+# 编辑器产生的临时备份文件
+*~
+# macOS 桌面服务缓存文件
+.DS_Store
+# Windows 缩略图缓存
+Thumbs.db
+
+#计划文件 + 博客一键运行
+ZPLAN.md
+ZStart.bat
+
