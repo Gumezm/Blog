@@ -51,7 +51,7 @@ _sass/vendors
 # Windows 缩略图缓存
 Thumbs.db
 
-#计划文件 + 博客一键运行
+#计划文件 + 博客启动脚本
 ZPLAN.md
 ZStart.bat
 

@@ -5,6 +5,7 @@
 @use '../abstracts/placeholders';
 @use '../themes/light';
 @use '../themes/dark';
+@use '../themes/MaterialDesign3';
 
 $enable-dual: not list.index(v.$theme-options, v.$theme);
 $enable-light: v.$theme == light or $enable-dual;
@@ -30,6 +31,32 @@ $enable-dark: v.$theme == dark or $enable-dual;
 
     @include mx.color-scheme(dark) {
       @include dark.styles;
+    }
+  }
+}
+
+/* --- MD3 次主题：data-subtheme × data-bs-theme 组合注入 --- */
+
+@if $enable-light {
+  :root[data-subtheme='MaterialDesign3'][#{v.$theme-attr}='light'] {
+    @include MaterialDesign3.light-styles;
+  }
+}
+
+@if $enable-dark {
+  :root[data-subtheme='MaterialDesign3'][#{v.$theme-attr}='dark'] {
+    @include MaterialDesign3.dark-styles;
+  }
+}
+
+@if $enable-dual {
+  :root[data-subtheme='MaterialDesign3']:not([#{v.$theme-attr}]) {
+    @include mx.color-scheme(light) {
+      @include MaterialDesign3.light-styles;
+    }
+
+    @include mx.color-scheme(dark) {
+      @include MaterialDesign3.dark-styles;
     }
   }
 }

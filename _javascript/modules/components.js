@@ -6,5 +6,6 @@ export { initLocaleDatetime } from './components/locale-datetime';
 export { initToc } from './components/toc';
 export { loadMermaid } from './components/mermaid';
 export { modeWatcher } from './components/mode-toggle';
+export { subthemeWatcher } from './components/subtheme';
 export { back2top } from './components/back-to-top';
 export { loadTooltip } from './components/tooltip-loader';

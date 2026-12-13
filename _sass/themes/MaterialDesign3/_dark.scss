@@ -1,0 +1,304 @@
+/* MD3 Fidelity · 种子色 #5c6bc0 · dark · 由 colors-reference.css 映射生成；语法高亮块保留原版 */
+@mixin styles {
+  color-scheme: dark;
+
+  /* Framework color */
+  --main-bg: #121318;
+  --mask-bg: #454651;
+  --main-border-color: #454651;
+
+  /* Common color */
+  --text-color: #e3e1e9;
+  --text-muted-color: #c6c5d3;
+  --text-muted-highlight-color: #e3e1e9;
+  --heading-color: #e3e1e9;
+  --label-color: #c6c5d3;
+  --blockquote-border-color: #454651;
+  --blockquote-text-color: #c6c5d3;
+  --link-color: #bac3ff;
+  --link-underline-color: #454651;
+  --button-bg: #0d0e13;
+  --btn-border-color: #454651;
+  --btn-backtotop-color: #c6c5d3;
+  --btn-backtotop-border-color: #454651;
+  --card-header-bg: #1f1f25;
+  --checkbox-color: #8f909d;
+  --checkbox-checked-color: #bac3ff;
+  --img-bg: radial-gradient(circle, rgb(13 14 19) 0%, rgb(41 41 47) 100%);
+  --shimmer-bg: linear-gradient(90deg, rgb(27 27 33 / 0%) 0%, rgb(41 41 47 / 100%) 50%, rgb(27 27 33 / 0%) 100%);
+  --menu-bg: #0d0e13;
+  --menu-border-color: #454651;
+  --menu-shadow-color: rgb(0 0 0 / 42%);
+  --menu-active-color: #e3e1e9;
+  --menu-highlight-bg: rgb(31 31 37 / 12%);
+
+  /* Sidebar */
+  --site-title-color: #c6c5d3;
+  --site-subtitle-color: #c6c5d3;
+  --sidebar-bg: #1b1b21;
+  --sidebar-border-color: #454651;
+  --sidebar-muted-color: #c6c5d3;
+  --sidebar-active-color: #bac3ff;
+  --sidebar-hover-bg: #3f4566;
+  --sidebar-btn-bg: #0d0e13;
+  --sidebar-btn-color: #c6c5d3;
+  --avatar-border-color: #0d0e13;
+
+  /* Topbar */
+  --topbar-bg: rgb(18 19 24 / 64%);
+  --topbar-text-color: #e3e1e9;
+  --search-border-color: #454651;
+  --search-icon-color: #8f909d;
+  --input-focus-border-color: #bac3ff;
+
+  /* Home page */
+  --post-list-text-color: #c6c5d3;
+  --btn-patinator-text-color: #c6c5d3;
+  --btn-paginator-hover-color: #2e2e2e;
+
+  /* Posts */
+  --toc-highlight: #bac3ff;
+  --toc-popup-border-color: #454651;
+  --tag-hover: #1f1f25;
+  --tb-odd-bg: #0d0e13; /* odd rows of the posts' table */
+  --tb-even-bg: #1f1f25; /* even rows of the posts' table */
+  --tb-border-color: #454651;
+  --footnote-target-bg: #5c6bc0;
+  --btn-share-color: #c6c5d3;
+  --btn-share-hover-color: #bac3ff;
+  --card-bg: #0d0e13;
+  --card-hover-bg: #1f1f25;
+  --card-shadow:
+    rgb(21 21 21 / 72%) 0 6px 18px 0, rgb(137 135 135 / 24%) 0 0 0 1px;
+  --kbd-wrap-color: #454651;
+  --kbd-text-color: #d3d3d3;
+  --kbd-bg-color: #0d0e13;
+  --prompt-text-color: #e3e1e9;
+  --prompt-tip-bg: rgb(22 60 36 / 64%);
+  --prompt-tip-icon-color: rgb(15 164 15 / 81%);
+  --prompt-info-bg: #5c6bc0;
+  --prompt-info-icon-color: #bac3ff;
+  --prompt-warning-bg: rgb(90 69 3 / 88%);
+  --prompt-warning-icon-color: rgb(255 165 0 / 80%);
+  --prompt-danger-bg: rgb(147 0 10 / 80%);
+  --prompt-danger-icon-color: #ffb4ab;
+
+  /* Tags */
+  --tag-border: #454651;
+  --tag-shadow: rgb(32 33 33);
+  --dash-color: #8f909d;
+  --search-tag-bg: #1b1b21;
+
+  /* Categories */
+  --categories-border: rgb(69 70 81 / 50%);
+  --categories-hover-bg: rgb(73 75 76);
+  --categories-icon-hover-color: #bac3ff;
+
+  /* Archive */
+  --timeline-node-bg: #8f909d;
+  --timeline-color: #454651;
+  --timeline-year-dot-color: #0d0e13;
+
+  /* Code highlight colors */
+  --language-border-color: #454651;
+  --highlight-bg-color: #1b1b21;
+  --highlighter-rouge-color: #c6c5d3;
+  --highlight-lineno-color: #8f909d;
+  --inline-code-bg: rgb(227 225 233 / 5%);
+  --code-color: #e3e1e9;
+  --code-header-text-color: #8f909d;
+  --code-header-muted-color: #454651;
+  --code-header-icon-color: #8f909d;
+  --clipboard-checked-color: #2bcc2b;
+  --filepath-text-color: #c6c5d3;
+
+  .light {
+    display: none;
+  }
+
+  /* Categories */
+  .categories.card,
+  .list-group-item {
+    background-color: var(--card-bg);
+  }
+
+  .categories {
+    .card-header {
+      background-color: var(--card-header-bg);
+    }
+
+    .list-group-item {
+      border-left: none;
+      border-right: none;
+      padding-left: 2rem;
+      border-color: var(--categories-border);
+
+      &:last-child {
+        border-bottom-color: var(--card-bg);
+      }
+    }
+  }
+
+  #archives li:nth-child(odd) {
+    background-image: linear-gradient(
+      to left,
+      rgb(26 26 30),
+      rgb(39 39 45),
+      rgb(39 39 45),
+      rgb(39 39 45),
+      rgb(26 26 30)
+    );
+  }
+
+  /* stylelint-disable-next-line selector-id-pattern */
+  #disqus_thread {
+    color-scheme: none;
+  }
+
+  /* --- Syntax highlight theme from `rougify style base16.dark` --- */
+
+  .highlight .gp {
+    color: #87939d;
+  }
+
+  .highlight table td {
+    padding: 5px;
+  }
+
+  .highlight table pre {
+    margin: 0;
+  }
+
+  .highlight,
+  .highlight .w {
+    color: #d0d0d0;
+    background-color: #151515;
+  }
+
+  .highlight .err {
+    color: #151515;
+    background-color: #ac4142;
+  }
+
+  .highlight .c,
+  .highlight .ch,
+  .highlight .cd,
+  .highlight .cm,
+  .highlight .cpf,
+  .highlight .c1,
+  .highlight .cs {
+    color: #848484;
+  }
+
+  .highlight .cp {
+    color: #f4bf75;
+  }
+
+  .highlight .nt {
+    color: #f4bf75;
+  }
+
+  .highlight .o,
+  .highlight .ow {
+    color: #d0d0d0;
+  }
+
+  .highlight .p,
+  .highlight .pi {
+    color: #d0d0d0;
+  }
+
+  .highlight .gi {
+    color: #90a959;
+  }
+
+  .highlight .gd {
+    color: #f08a8b;
+    background-color: #320000;
+  }
+
+  .highlight .gh {
+    color: #6a9fb5;
+    background-color: #151515;
+    font-weight: bold;
+  }
+
+  .highlight .k,
+  .highlight .kn,
+  .highlight .kp,
+  .highlight .kr,
+  .highlight .kv {
+    color: #aa759f;
+  }
+
+  .highlight .kc {
+    color: #d28445;
+  }
+
+  .highlight .kt {
+    color: #d28445;
+  }
+
+  .highlight .kd {
+    color: #d28445;
+  }
+
+  .highlight .s,
+  .highlight .sb,
+  .highlight .sc,
+  .highlight .dl,
+  .highlight .sd,
+  .highlight .s2,
+  .highlight .sh,
+  .highlight .sx,
+  .highlight .s1 {
+    color: #90a959;
+  }
+
+  .highlight .sa {
+    color: #aa759f;
+  }
+
+  .highlight .sr {
+    color: #75b5aa;
+  }
+
+  .highlight .si {
+    color: #b76d45;
+  }
+
+  .highlight .se {
+    color: #b76d45;
+  }
+
+  .highlight .nn {
+    color: #f4bf75;
+  }
+
+  .highlight .nc {
+    color: #f4bf75;
+  }
+
+  .highlight .no {
+    color: #f4bf75;
+  }
+
+  .highlight .na {
+    color: #6a9fb5;
+  }
+
+  .highlight .m,
+  .highlight .mb,
+  .highlight .mf,
+  .highlight .mh,
+  .highlight .mi,
+  .highlight .il,
+  .highlight .mo,
+  .highlight .mx {
+    color: #90a959;
+  }
+
+  .highlight .ss {
+    color: #90a959;
+  }
+}

@@ -3,6 +3,8 @@ const $sidebar = document.getElementById('sidebar');
 const $trigger = document.getElementById('sidebar-trigger');
 const $mask = document.getElementById('mask');
 
+import { subthemeWatcher } from '../components';
+
 class SidebarUtil {
   static #isExpanded = false;
 
@@ -16,4 +18,5 @@ class SidebarUtil {
 
 export function initSidebar() {
   $trigger.onclick = $mask.onclick = () => SidebarUtil.toggle();
+  subthemeWatcher();
 }

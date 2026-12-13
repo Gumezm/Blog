@@ -1,0 +1,310 @@
+/* MD3 Fidelity · 种子色 #5c6bc0 · light · 由 colors-reference.css 映射生成；语法高亮块保留原版 */
+@mixin styles {
+  /* Framework color */
+  --main-bg: #fbf8ff;
+  --mask-bg: #c6c5d3;
+  --main-border-color: #c6c5d3;
+
+  /* Common color */
+  --text-color: #1b1b21;
+  --text-muted-color: #454651;
+  --text-muted-highlight-color: #1b1b21;
+  --heading-color: #1b1b21;
+  --label-color: #454651;
+  --blockquote-border-color: #c6c5d3;
+  --blockquote-text-color: #454651;
+  --link-color: #4352a5;
+  --link-underline-color: #c6c5d3;
+  --button-bg: #ffffff;
+  --btn-border-color: #c6c5d3;
+  --btn-backtotop-color: #454651;
+  --btn-backtotop-border-color: #c6c5d3;
+  --checkbox-color: #767683;
+  --checkbox-checked-color: #4352a5;
+  --img-bg: radial-gradient(circle, rgb(255 255 255) 0%, rgb(233 231 239) 100%);
+  --shimmer-bg: linear-gradient(90deg, rgb(245 242 250 / 0%) 0%, rgb(233 231 239 / 100%) 50%, rgb(245 242 250 / 0%) 100%);
+  --menu-bg: #ffffff;
+  --menu-border-color: #c6c5d3;
+  --menu-shadow-color: rgb(0 0 0 / 16%);
+  --menu-active-color: #1b1b21;
+  --menu-highlight-bg: rgb(239 237 245 / 50%);
+
+  /* Sidebar */
+  --site-title-color: #454651;
+  --site-subtitle-color: #454651;
+  --sidebar-bg: #f5f2fa;
+  --sidebar-border-color: #c6c5d3;
+  --sidebar-muted-color: #454651;
+  --sidebar-active-color: #4352a5;
+  --sidebar-hover-bg: rgb(208 213 253 / 64%);
+  --sidebar-btn-bg: #ffffff;
+  --sidebar-btn-color: #454651;
+  --avatar-border-color: #ffffff;
+
+  /* Topbar */
+  --topbar-bg: rgb(251 248 255 / 70%);
+  --topbar-text-color: #1b1b21;
+  --search-border-color: #c6c5d3;
+  --search-icon-color: #767683;
+  --input-focus-border-color: #4352a5;
+
+  /* Home page */
+  --post-list-text-color: #454651;
+  --btn-patinator-text-color: #454651;
+  --btn-paginator-hover-color: var(--sidebar-bg);
+
+  /* Posts */
+  --toc-highlight: #4352a5;
+  --toc-popup-border-color: #c6c5d3;
+  --btn-share-color: #454651;
+  --btn-share-hover-color: #4352a5;
+  --card-bg: #ffffff;
+  --card-hover-bg: #efedf5;
+  --card-shadow:
+    rgb(104 104 104 / 5%) 0 2px 6px 0, rgb(211 209 209 / 15%) 0 0 0 1px;
+  --footnote-target-bg: #5c6bc0;
+  --tb-odd-bg: #ffffff;
+  --tb-border-color: #c6c5d3;
+  --dash-color: #767683;
+  --kbd-wrap-color: #c6c5d3;
+  --kbd-text-color: var(--text-color);
+  --kbd-bg-color: #ffffff;
+  --prompt-text-color: #1b1b21;
+  --prompt-tip-bg: rgb(123 247 144 / 20%);
+  --prompt-tip-icon-color: #03b303;
+  --prompt-info-bg: #5c6bc0;
+  --prompt-info-icon-color: #4352a5;
+  --prompt-warning-bg: rgb(255 243 205);
+  --prompt-warning-icon-color: #ef9c03;
+  --prompt-danger-bg: rgb(255 218 214 / 56%);
+  --prompt-danger-icon-color: #ba1a1a;
+
+  /* Tags */
+  --tag-border: #c6c5d3;
+  --tag-shadow: var(--btn-border-color);
+  --tag-hover: #efedf5;
+  --search-tag-bg: #f5f2fa;
+
+  /* Categories */
+  --categories-border: rgb(198 197 211 / 12.5%);
+  --categories-hover-bg: var(--btn-border-color);
+  --categories-icon-hover-color: #4352a5;
+
+  /* Archive */
+  --timeline-color: rgb(198 197 211 / 7.5%);
+  --timeline-node-bg: #767683;
+  --timeline-year-dot-color: #ffffff;
+
+  /* --- Custom code light mode colors --- */
+  --language-border-color: #c6c5d3;
+  --highlight-bg-color: #f5f2fa;
+  --highlighter-rouge-color: #454651;
+  --highlight-lineno-color: #767683;
+  --inline-code-bg: rgb(27 27 33 / 5%);
+  --code-color: #1b1b21;
+  --code-header-text-color: #767683;
+  --code-header-muted-color: #c6c5d3;
+  --code-header-icon-color: #767683;
+  --clipboard-checked-color: #43c743;
+
+  [class^='prompt-'] {
+    --link-underline-color: #c6c5d3;
+  }
+
+  .dark {
+    display: none;
+  }
+
+  /* --- Syntax highlight theme from `rougify style github` --- */
+
+  .highlight table td {
+    padding: 5px;
+  }
+
+  .highlight table pre {
+    margin: 0;
+  }
+
+  .highlight,
+  .highlight .w {
+    color: #24292f;
+    background-color: #f6f8fa;
+  }
+
+  .highlight .k,
+  .highlight .kd,
+  .highlight .kn,
+  .highlight .kp,
+  .highlight .kr,
+  .highlight .kt,
+  .highlight .kv {
+    color: #cf222e;
+  }
+
+  .highlight .gr {
+    color: #f6f8fa;
+  }
+
+  .highlight .gd {
+    color: #82071e;
+    background-color: #ffebe9;
+  }
+
+  .highlight .nb {
+    color: #953800;
+  }
+
+  .highlight .nc {
+    color: #953800;
+  }
+
+  .highlight .no {
+    color: #953800;
+  }
+
+  .highlight .nn {
+    color: #953800;
+  }
+
+  .highlight .sr {
+    color: #116329;
+  }
+
+  .highlight .na {
+    color: #116329;
+  }
+
+  .highlight .nt {
+    color: #116329;
+  }
+
+  .highlight .gi {
+    color: #116329;
+    background-color: #dafbe1;
+  }
+
+  .highlight .kc {
+    color: #0550ae;
+  }
+
+  .highlight .l,
+  .highlight .ld,
+  .highlight .m,
+  .highlight .mb,
+  .highlight .mf,
+  .highlight .mh,
+  .highlight .mi,
+  .highlight .il,
+  .highlight .mo,
+  .highlight .mx {
+    color: #0550ae;
+  }
+
+  .highlight .sb {
+    color: #0550ae;
+  }
+
+  .highlight .bp {
+    color: #0550ae;
+  }
+
+  .highlight .ne {
+    color: #0550ae;
+  }
+
+  .highlight .nl {
+    color: #0550ae;
+  }
+
+  .highlight .py {
+    color: #0550ae;
+  }
+
+  .highlight .nv,
+  .highlight .vc,
+  .highlight .vg,
+  .highlight .vi,
+  .highlight .vm {
+    color: #0550ae;
+  }
+
+  .highlight .o,
+  .highlight .ow {
+    color: #0550ae;
+  }
+
+  .highlight .gh {
+    color: #0550ae;
+    font-weight: bold;
+  }
+
+  .highlight .gu {
+    color: #0550ae;
+    font-weight: bold;
+  }
+
+  .highlight .s,
+  .highlight .sa,
+  .highlight .sc,
+  .highlight .dl,
+  .highlight .sd,
+  .highlight .s2,
+  .highlight .se,
+  .highlight .sh,
+  .highlight .sx,
+  .highlight .s1,
+  .highlight .ss {
+    color: #0a3069;
+  }
+
+  .highlight .nd {
+    color: #8250df;
+  }
+
+  .highlight .nf,
+  .highlight .fm {
+    color: #8250df;
+  }
+
+  .highlight .err {
+    color: #f6f8fa;
+    background-color: #82071e;
+  }
+
+  .highlight .c,
+  .highlight .ch,
+  .highlight .cd,
+  .highlight .cm,
+  .highlight .cp,
+  .highlight .cpf,
+  .highlight .c1,
+  .highlight .cs {
+    color: #68717a;
+  }
+
+  .highlight .gl {
+    color: #68717a;
+  }
+
+  .highlight .gt {
+    color: #68717a;
+  }
+
+  .highlight .ni {
+    color: #24292f;
+  }
+
+  .highlight .si {
+    color: #24292f;
+  }
+
+  .highlight .ge {
+    color: #24292f;
+    font-style: italic;
+  }
+
+  .highlight .gs {
+    color: #24292f;
+    font-weight: bold;
+  }
+}

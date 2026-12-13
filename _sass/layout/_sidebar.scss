@@ -178,6 +178,7 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
   }
 
   .sidebar-bottom {
+    position: relative;
     padding-left: 2rem;
     padding-right: 1rem;
     margin-bottom: 1.5rem;
@@ -221,6 +222,15 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
         @include bp.xxxl {
           margin-right: v.$sb-btn-gap-lg;
         }
+      }
+    }
+
+    /* the two sidebar buttons share the same gap as the contact icons */
+    > button:not(:last-child) {
+      margin-right: v.$sb-btn-gap;
+
+      @include bp.xxxl {
+        margin-right: v.$sb-btn-gap-lg;
       }
     }
 
@@ -319,6 +329,57 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
             color: var(--sidebar-btn-color);
             margin-right: 0.5rem;
           }
+        }
+      }
+    }
+
+    #subtheme-toggle {
+      @extend %button;
+      @extend %sidebar-link-hover;
+      @extend %clickable-transition;
+    }
+
+    #subtheme-menu {
+      position: absolute;
+      bottom: 3.5rem;
+      left: 1.25rem;
+      min-width: 9.5rem;
+      padding: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      background-color: var(--menu-bg);
+      border: 1px solid var(--menu-border-color);
+      box-shadow: var(--menu-shadow-color) 0 1px 4px;
+      border-radius: 0.75rem;
+      -webkit-animation: menu-pop 0.2s ease-out;
+      animation: menu-pop 0.2s ease-out;
+
+      &[hidden] {
+        display: none;
+      }
+
+      > button {
+        padding: 0.35rem 0.6rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: none;
+        text-align: left;
+        color: var(--sidebar-muted-color);
+        font-size: 90%;
+
+        &.active {
+          font-weight: 600;
+          color: var(--menu-active-color);
+        }
+
+        &:hover:not([disabled]),
+        &.active {
+          background-color: var(--menu-highlight-bg);
+        }
+
+        &[disabled] {
+          opacity: 0.55;
         }
       }
     }
