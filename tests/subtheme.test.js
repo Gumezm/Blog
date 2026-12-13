@@ -262,3 +262,47 @@ test('leaves the theme unchanged when every menu item is disabled', () => {
   elements['#subtheme-menu'].dispatch('keydown', { key: 'ArrowDown' });
   assert.equal(document.activeElement, null);
 });
+
+test('head bootstrap restores the selected style before page scripts run', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { runInNewContext } = await import('node:vm');
+  const head = await readFile(new URL('../_includes/head.html', import.meta.url), 'utf8');
+  const scripts = [...head.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((match) => match[1]);
+  assert.equal(scripts.length, 1);
+  assert.ok(head.indexOf('<script>') < head.indexOf('<!-- Theme style -->'));
+
+  const root = new Element();
+  const context = {
+    document: { documentElement: root },
+    localStorage: { getItem: () => 'md3-default' }
+  };
+  runInNewContext(scripts[0], context);
+  assert.equal(root.dataset.subtheme, 'MaterialDesign3');
+});
+
+test('head bootstrap keeps the default style for unset, default, or unsupported values', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { runInNewContext } = await import('node:vm');
+  const head = await readFile(new URL('../_includes/head.html', import.meta.url), 'utf8');
+  const script = head.match(/<script>([\s\S]*?)<\/script>/)[1];
+
+  for (const saved of [null, 'default', 'EndField', 'unknown']) {
+    const root = new Element();
+    runInNewContext(script, {
+      document: { documentElement: root },
+      localStorage: { getItem: () => saved }
+    });
+    assert.equal(root.dataset.subtheme, undefined);
+  }
+
+  const root = new Element();
+  runInNewContext(script, {
+    document: { documentElement: root },
+    localStorage: {
+      getItem() {
+        throw new Error('storage unavailable');
+      }
+    }
+  });
+  assert.equal(root.dataset.subtheme, undefined);
+});
