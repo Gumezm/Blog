@@ -2,8 +2,32 @@
 ---
 
 @use 'abstracts/variables' with (
-  $theme: '{{ site.theme_mode }}'
+  $theme: '{{ site.theme_mode }}',
+  $font-family-base: (
+    -apple-system,
+    'Alibaba PuHuiTi 3.0',
+    'MiSans',
+    'PingFang SC',
+    'Source Han Sans SC',
+    'Noto Sans CJK SC',
+    'Microsoft Yahei',
+    sans-serif
+  ),
+  $font-family-heading: (
+    -apple-system,
+    'Alibaba PuHuiTi 3.0',
+    'MiSans',
+    'PingFang SC',
+    'Source Han Sans SC',
+    'Noto Sans CJK SC',
+    'Microsoft Yahei',
+    sans-serif
+  )
 );
+// @use 'abstracts/variables' with (
+//   $theme: '{{ site.theme_mode }}'
+// );
+
 
 /* prettier-ignore */
 @use 'main
@@ -13,3 +37,10 @@
 ';
 
 /* append your custom style below */
+
+/* --- Footer --- */
+footer[aria-label='Site Info'] {
+  padding-top: 0.5rem;
+  padding-left: 0.5rem;
+  margin-right: -0.5rem;
+}
