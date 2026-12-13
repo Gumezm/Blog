@@ -1,16 +1,15 @@
 /**
- * Style subtheme switcher: original / md3-default / md3-custom (placeholder).
+ * Runtime style switcher: default / MaterialDesign3 / EndField (placeholder).
  *
- * Note:
- * - Manages the `data-subtheme` attribute and localStorage key 'subtheme'.
- * - Orthogonal to the light/dark logic in theme.js and mode-toggle.js.
- * - 'md3-custom' stays disabled until the runtime color engine lands next time.
+ * Manages only `data-subtheme` and the localStorage key 'subtheme'.
+ * Light/dark mode remains owned by theme.js and mode-toggle.js.
  */
 
 const KEY = 'subtheme';
-
-/* Legacy values saved before the theme was renamed. */
+const SUPPORTED_VALUES = ['default', 'MaterialDesign3'];
 const LEGACY_VALUES = { 'md3-default': 'MaterialDesign3' };
+
+const initializedRoots = new WeakSet();
 
 export function subthemeWatcher() {
   const toggle = document.querySelector('#subtheme-toggle');
@@ -21,6 +20,11 @@ export function subthemeWatcher() {
   }
 
   const root = document.documentElement;
+  if (initializedRoots.has(root)) {
+    return;
+  }
+  initializedRoots.add(root);
+  const items = [...menu.querySelectorAll('button[data-subtheme-value]')];
 
   const apply = (name) => {
     if (name === 'default') {
@@ -29,21 +33,80 @@ export function subthemeWatcher() {
       root.dataset.subtheme = name;
     }
 
-    menu.querySelectorAll('button[data-subtheme-value]').forEach((item) => {
-      item.classList.toggle('active', item.dataset.subthemeValue === name);
+    items.forEach((item) => {
+      const active = item.dataset.subthemeValue === name;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-checked', String(active));
     });
   };
 
-  const saved = localStorage.getItem(KEY) || 'default';
-  apply(LEGACY_VALUES[saved] || saved);
+  const close = (restoreFocus = false) => {
+    menu.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) {
+      toggle.focus();
+    }
+  };
+
+  try {
+    const saved = localStorage.getItem(KEY) || 'default';
+    const name = LEGACY_VALUES[saved] || saved;
+    apply(SUPPORTED_VALUES.includes(name) ? name : 'default');
+  } catch {
+    apply('default');
+  }
+
+  const open = () => {
+    menu.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+    (items.find((item) => item.classList.contains('active')) || items[0]).focus();
+  };
 
   toggle.addEventListener('click', (e) => {
     e.stopPropagation();
-    menu.hidden = !menu.hidden;
+    if (menu.hidden) {
+      open();
+    } else {
+      close();
+    }
   });
 
-  document.addEventListener('click', () => {
-    menu.hidden = true;
+  toggle.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (menu.hidden) {
+        open();
+      }
+    }
+  });
+
+  menu.addEventListener('keydown', (e) => {
+    const index = items.indexOf(document.activeElement);
+    let next;
+
+    switch (e.key) {
+      case 'ArrowDown':
+        next = (index + 1) % items.length;
+        break;
+      case 'ArrowUp':
+        next = (index - 1 + items.length) % items.length;
+        break;
+      case 'Home':
+        next = 0;
+        break;
+      case 'End':
+        next = items.length - 1;
+        break;
+      case 'Escape':
+        e.preventDefault();
+        close(true);
+        return;
+      default:
+        return;
+    }
+
+    e.preventDefault();
+    items[next].focus();
   });
 
   menu.addEventListener('click', (e) => {
@@ -54,8 +117,15 @@ export function subthemeWatcher() {
       return;
     }
 
-    apply(item.dataset.subthemeValue);
-    localStorage.setItem(KEY, item.dataset.subthemeValue);
-    menu.hidden = true;
+    const name = item.dataset.subthemeValue;
+    apply(name);
+    try {
+      localStorage.setItem(KEY, name);
+    } catch {
+      // Storage may be unavailable; the in-memory selection still works.
+    }
+    close(true);
   });
+
+  document.addEventListener('click', () => close());
 }

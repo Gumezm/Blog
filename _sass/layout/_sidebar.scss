@@ -225,8 +225,8 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
       }
     }
 
-    /* the two sidebar buttons share the same gap as the contact icons */
-    > button:not(:last-child) {
+    /* Preserve the original contact-icon spacing and gap the two buttons. */
+    > button:has(~ a) {
       margin-right: v.$sb-btn-gap;
 
       @include bp.xxxl {
@@ -333,6 +333,14 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
       }
     }
 
+    #mode-toggle:has(+ #subtheme-toggle) {
+      margin-right: v.$sb-btn-gap;
+
+      @include bp.xxxl {
+        margin-right: v.$sb-btn-gap-lg;
+      }
+    }
+
     #subtheme-toggle {
       @extend %button;
       @extend %sidebar-link-hover;
@@ -344,6 +352,8 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
       bottom: 3.5rem;
       left: 1.25rem;
       min-width: 9.5rem;
+      max-height: min(70vh, 16rem);
+      overflow-y: auto;
       padding: 0.5rem;
       display: flex;
       flex-direction: column;
