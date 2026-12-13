@@ -28,7 +28,6 @@
 //   $theme: '{{ site.theme_mode }}'
 // );
 
-
 /* prettier-ignore */
 @use 'main
 {%- if jekyll.environment == 'production' -%}
@@ -37,6 +36,17 @@
 ';
 
 /* append your custom style below */
+
+/* --- CNB icon (official Symbol) --- */
+.sidebar-bottom i.cnb-icon {
+  display: inline-block;
+  width: 1.25em;
+  height: 1em;
+  line-height: 1;
+  background-color: currentColor;
+  -webkit-mask: url('{{ "/assets/img/icons/cnb.svg" | relative_url }}') no-repeat center / contain;
+  mask: url('{{ "/assets/img/icons/cnb.svg" | relative_url }}') no-repeat center / contain;
+}
 
 /* --- Footer --- */
 footer[aria-label='Site Info'] {

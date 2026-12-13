@@ -2,6 +2,7 @@
   // Prettier
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.formatOnSave": true,
+  "files.eol": "\n",
   // Shopify Liquid
   "files.associations": {
     "*.html": "liquid"
@@ -15,6 +16,12 @@
   },
   "[shellscript]": {
     "editor.defaultFormatter": "mkhl.shfmt"
+  },
+  // 这个主题的 SCSS 混有 Liquid，不要交给 Prettier 在保存时重排
+  "[scss]": {
+    "editor.formatOnSave": false,
+    "editor.formatOnType": false,
+    "editor.formatOnPaste": false
   },
   // Disable vscode built-in stylelint
   "css.validate": false,
