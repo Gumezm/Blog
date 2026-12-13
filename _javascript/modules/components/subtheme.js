@@ -25,8 +25,13 @@ export function subthemeWatcher() {
   }
   initializedRoots.add(root);
   const items = [...menu.querySelectorAll('button[data-subtheme-value]')];
+  const enabledItems = items.filter((item) => !item.disabled);
 
   const apply = (name) => {
+    if (enabledItems.length === 0) {
+      return;
+    }
+
     if (name === 'default') {
       delete root.dataset.subtheme;
     } else {
@@ -59,7 +64,7 @@ export function subthemeWatcher() {
   const open = () => {
     menu.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
-    (items.find((item) => item.classList.contains('active')) || items[0]).focus();
+    (enabledItems.find((item) => item.classList.contains('active')) || enabledItems[0])?.focus();
   };
 
   toggle.addEventListener('click', (e) => {
@@ -81,21 +86,25 @@ export function subthemeWatcher() {
   });
 
   menu.addEventListener('keydown', (e) => {
-    const index = items.indexOf(document.activeElement);
+    if (enabledItems.length === 0) {
+      return;
+    }
+
+    const index = enabledItems.indexOf(document.activeElement);
     let next;
 
     switch (e.key) {
       case 'ArrowDown':
-        next = (index + 1) % items.length;
+        next = index < 0 ? 0 : (index + 1) % enabledItems.length;
         break;
       case 'ArrowUp':
-        next = (index - 1 + items.length) % items.length;
+        next = index < 0 ? enabledItems.length - 1 : (index - 1 + enabledItems.length) % enabledItems.length;
         break;
       case 'Home':
         next = 0;
         break;
       case 'End':
-        next = items.length - 1;
+        next = enabledItems.length - 1;
         break;
       case 'Escape':
         e.preventDefault();
@@ -106,7 +115,7 @@ export function subthemeWatcher() {
     }
 
     e.preventDefault();
-    items[next].focus();
+    enabledItems[next].focus();
   });
 
   menu.addEventListener('click', (e) => {
