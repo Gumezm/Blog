@@ -41,32 +41,31 @@
   </nav>
 
   <div class="sidebar-bottom d-flex flex-wrap align-items-center w-100">
+    {%- capture icon_system -%}
+      <i class="fa-solid fa-display" data-theme-mode="system"></i>
+    {%- endcapture -%}
+
+    {%- capture icon_light -%}
+      <i class="fa-regular fa-sun" data-theme-mode="light"></i>
+    {%- endcapture -%}
+
+    {%- capture icon_dark -%}
+      <i class="fa-regular fa-moon" data-theme-mode="dark"></i>
+    {%- endcapture -%}
+
     {% unless site.theme_mode == 'light' or site.theme_mode == 'dark' %}
-  {%- capture icon_system -%}
-    <i class="fa-solid fa-display" data-theme-mode="system"></i>
-  {%- endcapture -%}
-
-  {%- capture icon_light -%}
-    <i class="fa-regular fa-sun" data-theme-mode="light"></i>
-  {%- endcapture -%}
-
-  {%- capture icon_dark -%}
-    <i class="fa-regular fa-moon" data-theme-mode="dark"></i>
-  {%- endcapture -%}
-
-  <button
-    type="button"
-    class="btn btn-link nav-link"
-    aria-label="Switch Mode"
-    id="mode-toggle"
-    title="切换深浅模式"
-  >
-    {{- icon_light -}}
-    {{- icon_dark -}}
-    {{- icon_system -}}
-  </button>
-
-{% endunless %}
+      <button
+        type="button"
+        class="btn btn-link nav-link"
+        aria-label="Switch Mode"
+        id="mode-toggle"
+        title="切换深浅模式"
+      >
+        {{- icon_light -}}
+        {{- icon_dark -}}
+        {{- icon_system -}}
+      </button>
+    {% endunless %}
 
   <button
     type="button"
