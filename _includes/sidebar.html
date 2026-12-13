@@ -66,24 +66,28 @@
     {{- icon_system -}}
   </button>
 
+{% endunless %}
+
   <button
     type="button"
     class="btn btn-link nav-link"
     aria-label="Switch Style"
+    aria-haspopup="menu"
+    aria-expanded="false"
+    aria-controls="subtheme-menu"
     id="subtheme-toggle"
     title="切换主题风格"
   >
     <i class="fa-fw fa-solid fa-palette"></i>
   </button>
 
-  <div id="subtheme-menu" hidden>
-    <button type="button" data-subtheme-value="default">Default</button>
-    <button type="button" data-subtheme-value="MaterialDesign3">Material Design</button>
-    <button type="button" data-subtheme-value="EndField" disabled title="下次实现">
+  <div id="subtheme-menu" role="menu" aria-label="Theme Style" hidden>
+    <button type="button" role="menuitemradio" aria-checked="false" data-subtheme-value="default">Default</button>
+    <button type="button" role="menuitemradio" aria-checked="false" data-subtheme-value="MaterialDesign3">Material Design</button>
+    <button type="button" role="menuitemradio" aria-checked="false" data-subtheme-value="EndField" disabled title="下次实现">
       EndField（待实现）
     </button>
   </div>
-{% endunless %}
 
     {% for entry in site.data.contact %}
       {%- assign url = null -%}
