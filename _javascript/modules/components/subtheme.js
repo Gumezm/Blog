@@ -61,10 +61,13 @@ export function subthemeWatcher() {
     apply('default');
   }
 
-  const open = () => {
+  const open = (direction) => {
     menu.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
-    (enabledItems.find((item) => item.classList.contains('active')) || enabledItems[0])?.focus();
+    const active = enabledItems.find((item) => item.classList.contains('active')) || enabledItems[0];
+    const target = direction === 'ArrowDown' ? enabledItems[0]
+      : direction === 'ArrowUp' ? enabledItems[enabledItems.length - 1] : active;
+    target?.focus();
   };
 
   toggle.addEventListener('click', (e) => {
@@ -79,9 +82,7 @@ export function subthemeWatcher() {
   toggle.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
-      if (menu.hidden) {
-        open();
-      }
+      open(e.key);
     }
   });
 

@@ -54,39 +54,39 @@
     {%- endcapture -%}
 
     {% unless site.theme_mode == 'light' or site.theme_mode == 'dark' %}
-      <button
-        type="button"
-        class="btn btn-link nav-link"
-        aria-label="Switch Mode"
-        id="mode-toggle"
-        title="切换深浅模式"
-      >
-        {{- icon_light -}}
-        {{- icon_dark -}}
-        {{- icon_system -}}
-      </button>
-    {% endunless %}
+        <button
+          type="button"
+          class="btn btn-link nav-link"
+          aria-label="Switch Mode"
+          id="mode-toggle"
+          title="切换深浅模式"
+        >
+          {{- icon_light -}}
+          {{- icon_dark -}}
+          {{- icon_system -}}
+        </button>
+      {% endunless %}
 
-  <button
-    type="button"
-    class="btn btn-link nav-link"
-    aria-label="Switch Style"
-    aria-haspopup="menu"
-    aria-expanded="false"
-    aria-controls="subtheme-menu"
-    id="subtheme-toggle"
-    title="切换主题风格"
-  >
-    <i class="fa-fw fa-solid fa-palette"></i>
-  </button>
-
-  <div id="subtheme-menu" role="menu" aria-label="Theme Style" hidden>
-    <button type="button" role="menuitemradio" aria-checked="false" data-subtheme-value="default">Default</button>
-    <button type="button" role="menuitemradio" aria-checked="false" data-subtheme-value="MaterialDesign3">Material Design</button>
-    <button type="button" role="menuitemradio" aria-checked="false" data-subtheme-value="EndField" disabled title="下次实现">
-      EndField（待实现）
+    <button
+      type="button"
+      class="btn btn-link nav-link"
+      aria-label="Switch Style"
+      aria-haspopup="menu"
+      aria-expanded="false"
+      aria-controls="subtheme-menu"
+      id="subtheme-toggle"
+      title="切换主题风格"
+    >
+      <i class="fa-fw fa-solid fa-palette"></i>
     </button>
-  </div>
+
+    <div id="subtheme-menu" role="menu" aria-label="Theme Style" hidden>
+      <button type="button" role="menuitemradio" aria-checked="false" data-subtheme-value="default">Default</button>
+      <button type="button" role="menuitemradio" aria-checked="false" data-subtheme-value="MaterialDesign3">Material Design</button>
+      <button type="button" role="menuitemradio" aria-checked="false" data-subtheme-value="EndField" disabled title="下次实现">
+        EndField（待实现）
+      </button>
+    </div>
 
     {% for entry in site.data.contact %}
       {%- assign url = null -%}

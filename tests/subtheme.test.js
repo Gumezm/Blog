@@ -224,7 +224,25 @@ test('opens from the toggle with direction keys and closes with Escape', () => {
   assert.equal(menu.hidden, true);
   assert.equal(document.activeElement, toggle);
   toggle.dispatch('keydown', { key: 'ArrowUp' });
+  assert.equal(document.activeElement, items[items.length - 1]);
+});
+
+test('navigates from the toggle while the menu is already open', () => {
+  subthemeWatcher();
+  const toggle = elements['#subtheme-toggle'];
+  const menu = elements['#subtheme-menu'];
+  const items = menu.items.filter((item) => !item.disabled);
+  toggle.dispatch('click');
+  toggle.focus();
+  const down = toggle.dispatch('keydown', { key: 'ArrowDown' });
+  assert.equal(down.defaultPrevented, true);
+  assert.equal(menu.hidden, false);
   assert.equal(document.activeElement, items[0]);
+  toggle.focus();
+  const up = toggle.dispatch('keydown', { key: 'ArrowUp' });
+  assert.equal(up.defaultPrevented, true);
+  assert.equal(menu.hidden, false);
+  assert.equal(document.activeElement, items[items.length - 1]);
 });
 
 test('does not initialize without the sidebar controls', () => {
